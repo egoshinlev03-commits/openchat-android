@@ -79,7 +79,9 @@ class MainActivity : AppCompatActivity() {
 
     private var webSocket: WebSocket? = null
     private val http = OkHttpClient.Builder()
-        .pingInterval(20, TimeUnit.SECONDS)
+        .connectTimeout(60, TimeUnit.SECONDS)   // wait for free Render server to wake up
+        .readTimeout(0, TimeUnit.SECONDS)       // long-lived stream; no read timeout
+        .pingInterval(20, TimeUnit.SECONDS)     // keep-alive
         .build()
 
     // voice recording
@@ -170,6 +172,11 @@ class MainActivity : AppCompatActivity() {
         val user = EditText(this).apply { hint = "@username"; setText("@" + selfUsername) }
         container.addView(android.widget.TextView(this).apply { text = "WebSocket-сервер" })
         container.addView(server)
+        // show current server URL to verify
+        container.addView(android.widget.TextView(this).apply {
+            text = "Текущий адрес: " + okHttpWsUrl(serverUrl) + "\n(подключение к корню /, без лишних путей)"
+            setTextColor(0xFF8E9AA6.toInt()); textSize = 12f; setPadding(0, 12, 0, 4)
+        })
         container.addView(android.widget.TextView(this).apply { text = "Ваш @username" })
         container.addView(user)
 
@@ -295,7 +302,7 @@ class MainActivity : AppCompatActivity() {
     // ---------------- WebSocket ----------------
     private fun connectWs() {
         if (selfUsername.isEmpty()) return
-        val req = Request.Builder().url(serverUrl).build()
+        val req = Request.Builder().url(okHttpWsUrl(serverUrl)).build()
         webSocket = http.newWebSocket(req, object : WebSocketListener() {
             override fun onOpen(ws: WebSocket, response: Response) {
                 ws.send(JSONObject().apply {
@@ -427,6 +434,30 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun isValidUsername(u: String) = Regex("^[a-zA-Z][a-zA-Z0-9_]{4,31}$").matches(u)
+
+    /** Normalize to a clean OkHttp WebSocket base URL: https scheme, host+port, root, no spaces/path. */
+    private fun okHttpWsUrl(raw: String?): String {
+        var s = (raw ?: DEFAULT_SERVER).trim().replace(" ", "")
+        if (s.isEmpty()) s = DEFAULT_SERVER
+        // fix accidental invalid `wss://://` / `https://://`
+        s = s.replace("wss://://", "wss://").replace("https://://", "https://").replace("ws://://", "ws://").replace("http://://", "http://")
+        // OkHttp recommends http/https scheme for newWebSocket
+        when {
+            s.startsWith("wss://") -> s = "https://" + s.removePrefix("wss://")
+            s.startsWith("ws://") -> s = "http://" + s.removePrefix("ws://")
+            !s.startsWith("http://") && !s.startsWith("https://") -> s = "https://" + s
+        }
+        // strip trailing slash + any path/query -> root
+        try {
+            val u = Uri.parse(s)
+            val scheme = if (u.scheme == "http") "http" else "https"
+            val host = u.host ?: return s.trimEnd('/')
+            val port = if (u.port > 0) ":" + u.port else ""
+            return scheme + "://" + host + port
+        } catch (_: Exception) {
+            return s.trimEnd('/')
+        }
+    }
 
     private fun sanitizeServer(url: String?): String {
         var s = (url ?: DEFAULT_SERVER).trim()
