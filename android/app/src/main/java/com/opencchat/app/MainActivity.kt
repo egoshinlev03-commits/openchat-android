@@ -82,6 +82,7 @@ class MainActivity : AppCompatActivity() {
         .connectTimeout(60, TimeUnit.SECONDS)   // wait for free Render server to wake up
         .readTimeout(0, TimeUnit.SECONDS)       // long-lived stream; no read timeout
         .pingInterval(20, TimeUnit.SECONDS)     // keep-alive
+        .protocols(listOf(okhttp3.Protocol.HTTP_1_1))  // force HTTP/1.1; Render proxy needs it for WS upgrade
         .build()
 
     // voice recording
@@ -302,7 +303,10 @@ class MainActivity : AppCompatActivity() {
     // ---------------- WebSocket ----------------
     private fun connectWs() {
         if (selfUsername.isEmpty()) return
-        val req = Request.Builder().url(okHttpWsUrl(serverUrl)).build()
+        val req = Request.Builder()
+            .url(okHttpWsUrl(serverUrl))
+            .header("User-Agent", "OpenChat-Android/1.0")
+            .build()
         webSocket = http.newWebSocket(req, object : WebSocketListener() {
             override fun onOpen(ws: WebSocket, response: Response) {
                 ws.send(JSONObject().apply {
