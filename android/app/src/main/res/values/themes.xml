@@ -1,7 +1,0 @@
-<resources>
-    <style name="Theme.OpenChat" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:windowBackground">@color/tg_bg</item>
-        <item name="android:statusBarColor">@color/tg_sidebar</item>
-        <item name="android:navigationBarColor">@color/tg_sidebar</item>
-    </style>
-</resources>
