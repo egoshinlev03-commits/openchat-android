@@ -1,0 +1,13 @@
+<resources>
+    <!-- Telegram dark palette -->
+    <color name="tg_bg">#0E1621</color>
+    <color name="tg_sidebar">#17212B</color>
+    <color name="tg_field">#242F3D</color>
+    <color name="tg_in_bubble">#182533</color>
+    <color name="tg_out_bubble">#2B5278</color>
+    <color name="tg_text">#F5F5F5</color>
+    <color name="tg_dim">#8E9AA6</color>
+    <color name="tg_accent">#8774E1</color>
+    <color name="tg_divider">#0F1A24</color>
+    <color name="tg_white">#FFFFFF</color>
+</resources>
