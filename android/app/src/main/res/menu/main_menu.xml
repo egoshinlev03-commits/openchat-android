@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/menu_theme_dark" android:title="Тёмная" />
+    <item android:id="@+id/menu_theme_light" android:title="Светлая" />
+    <item android:id="@+id/menu_theme_system" android:title="Как в системе" />
+    <item android:id="@+id/menu_sound_default" android:title="По умолчанию" />
+    <item android:id="@+id/menu_sound_none" android:title="Без звука" />
+</menu>
