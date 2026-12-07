@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenChat</string>
+    <string name="connect">Подключиться</string>
+    <string name="check_server">Проверить</string>
+    <string name="server_url">wss://openchat-server-r300.onrender.com</string>
+    <string name="send">Отправить</string>
+    <string name="add_friend">Добавить по @username</string>
+    <string name="no_messages">Сообщений нет</string>
+    <string name="lan_chat">LAN-чат</string>
+    <string name="internet_chat">Интернет-чат</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="sound_default">По умолчанию</string>
+    <string name="sound_none">Без звука</string>
+</resources>
