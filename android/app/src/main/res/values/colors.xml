@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="colorPrimary">#3390EC</color>
-    <color name="colorPrimaryDark">#17212B</color>
-    <color name="colorOnPrimary">#FFFFFF</color>
-    <color name="colorSurface">#FAFAFA</color>
-    <color name="colorOnSurface">#212121</color>
-    <color name="colorError">#E17076</color>
-</resources>
