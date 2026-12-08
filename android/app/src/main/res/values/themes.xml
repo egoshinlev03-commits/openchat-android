@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Default / manifest theme (splash before the activity applies the chosen palette). -->
+    <style name="Theme.OpenChat" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">#3390EC</item>
+        <item name="colorPrimaryDark">#17212B</item>
+        <item name="colorAccent">#3390EC</item>
+        <item name="android:windowBackground">#17212B</item>
+        <item name="android:statusBarColor">#17212B</item>
+        <item name="android:navigationBarColor">#17212B</item>
+    </style>
+
+    <!-- Telegram-like dark -->
+    <style name="Theme.OpenChat.Dark" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#3390EC</item>
+        <item name="colorPrimaryDark">#17212B</item>
+        <item name="colorAccent">#3390EC</item>
+        <item name="android:windowBackground">#0E1621</item>
+        <item name="android:statusBarColor">#17212B</item>
+        <item name="android:navigationBarColor">#17212B</item>
+    </style>
+
+    <!-- Light -->
+    <style name="Theme.OpenChat.Light" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#3390EC</item>
+        <item name="colorPrimaryDark">#FFFFFF</item>
+        <item name="colorAccent">#3390EC</item>
+        <item name="android:windowBackground">#E9E9EB</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#F4F4F5</item>
+    </style>
+
+    <!-- Midnight -->
+    <style name="Theme.OpenChat.Midnight" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#3390EC</item>
+        <item name="colorPrimaryDark">#0B0F19</item>
+        <item name="colorAccent">#3390EC</item>
+        <item name="android:windowBackground">#060912</item>
+        <item name="android:statusBarColor">#0B0F19</item>
+        <item name="android:navigationBarColor">#0B0F19</item>
+    </style>
+
+    <!-- Graphite -->
+    <style name="Theme.OpenChat.Graphite" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#3390EC</item>
+        <item name="colorPrimaryDark">#252526</item>
+        <item name="colorAccent">#3390EC</item>
+        <item name="android:windowBackground">#1E1E1E</item>
+        <item name="android:statusBarColor">#252526</item>
+        <item name="android:navigationBarColor">#252526</item>
+    </style>
+
+</resources>
